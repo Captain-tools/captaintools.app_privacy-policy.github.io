@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سياسة الخصوصية · الكابتن Captain Tools</title>
+<title>سياسة الخصوصية · أدوات الكابتن Captain Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@300;400;500;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,177 +24,60 @@
     --warn:#e2984a;
     --radius:14px;
   }
-
   *{box-sizing:border-box; margin:0; padding:0;}
-
   html{scroll-behavior:smooth;}
-
   body{
-    background:
-      linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0/100% 42px,
-      var(--bg);
-    color:var(--text);
-    font-family:'Tajawal', sans-serif;
-    line-height:1.9;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
+    background: linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0/100% 42px, var(--bg);
+    color:var(--text); font-family:'Tajawal', sans-serif; line-height:1.9; -webkit-font-smoothing:antialiased; min-height:100vh;
   }
-
   html[data-lang="en"] body{ font-family:'Inter', sans-serif; line-height:1.75; }
-
   [data-lang="ar"] .en{ display:none !important; }
   [data-lang="en"] .ar{ display:none !important; }
-
   h1,h2,h3, .display{ font-family:'Almarai', sans-serif; font-weight:800; }
-  html[data-lang="en"] h1, html[data-lang="en"] h2, html[data-lang="en"] h3, html[data-lang="en"] .display{
-    font-family:'Space Grotesk', sans-serif; font-weight:700;
-  }
-
+  html[data-lang="en"] h1, html[data-lang="en"] h2, html[data-lang="en"] h3, html[data-lang="en"] .display{ font-family:'Space Grotesk', sans-serif; font-weight:700; }
   .mono{ font-family:'JetBrains Mono', monospace; letter-spacing:0.02em; }
-
   a{ color:var(--accent); text-decoration:none; }
   a:hover{ text-decoration:underline; }
-  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-
-  /* ---------- Topbar ---------- */
   .topbar{
-    position:sticky; top:0; z-index:50;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 28px;
-    background:rgba(14,22,31,0.86);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border-soft);
+    position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; background:rgba(14,22,31,0.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--border-soft);
   }
   .brand{ display:flex; align-items:center; gap:12px; }
   .brand-badge{
-    width:38px; height:38px; border-radius:10px;
-    background:linear-gradient(155deg, var(--accent) 0%, #a37e22 100%);
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Space Grotesk', sans-serif; font-weight:700; color:#161008;
-    font-size:16px; flex-shrink:0;
-    box-shadow:0 0 0 1px rgba(212,167,58,0.25), 0 6px 18px -6px rgba(212,167,58,0.5);
+    width:38px; height:38px; border-radius:10px; background:linear-gradient(155deg, var(--accent) 0%, #a37e22 100%);
+    display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif; font-weight:700; color:#161008; font-size:16px;
   }
   .brand-name{ font-family:'Almarai', sans-serif; font-weight:800; font-size:16px; }
-  html[data-lang="en"] .brand-name{ font-family:'Space Grotesk', sans-serif; }
-  .brand-sub{ font-size:11px; color:var(--text-faint); font-family:'JetBrains Mono', monospace; letter-spacing:0.06em; }
-
-  .lang-toggle{
-    display:flex; align-items:center; gap:2px;
-    background:var(--surface-alt); border:1px solid var(--border);
-    border-radius:999px; padding:3px;
-  }
+  .lang-toggle{ display:flex; align-items:center; gap:2px; background:var(--surface-alt); border:1px solid var(--border); border-radius:999px; padding:3px; }
   .lang-toggle button{
-    border:none; background:transparent; color:var(--text-muted);
-    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.04em;
-    padding:7px 14px; border-radius:999px; cursor:pointer; transition:all .2s ease;
+    border:none; background:transparent; color:var(--text-muted); font-family:'JetBrains Mono', monospace; font-size:12px;
+    padding:7px 14px; border-radius:999px; cursor:pointer;
   }
   .lang-toggle button.active{ background:var(--accent); color:#1a1305; font-weight:600; }
-
-  /* ---------- Layout ---------- */
-  .doc-header{
-    max-width:1180px; margin:0 auto; padding:56px 28px 40px;
-    display:flex; flex-direction:column; gap:14px;
-  }
+  .doc-header{ max-width:1180px; margin:0 auto; padding:56px 28px 40px; display:flex; flex-direction:column; gap:14px; }
   .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--accent);
-    letter-spacing:0.08em; width:fit-content;
-    background:var(--accent-soft); border:1px solid var(--accent-dim);
-    padding:5px 12px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--accent);
+    background:var(--accent-soft); border:1px solid var(--accent-dim); padding:5px 12px; border-radius:999px; width:fit-content;
   }
-  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); }
   .doc-title{ font-size:38px; }
-  .doc-desc{ color:var(--text-muted); max-width:640px; font-size:15px; }
-  .meta-row{ display:flex; gap:22px; flex-wrap:wrap; margin-top:6px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-faint); }
-  .meta-row strong{ color:var(--text-muted); font-weight:500; }
-
-  .layout{
-    max-width:1180px; margin:0 auto; padding:0 28px 100px;
-    display:grid; grid-template-columns:250px 1fr; gap:48px; align-items:start;
-  }
-
-  /* ---------- TOC / manifest ---------- */
-  .toc{
-    position:sticky; top:88px;
-    border:1px solid var(--border-soft); border-radius:var(--radius);
-    background:var(--surface); padding:18px;
-  }
-  .toc-title{
-    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-faint);
-    letter-spacing:0.1em; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border-soft);
-  }
+  .layout{ max-width:1180px; margin:0 auto; padding:0 28px 100px; display:grid; grid-template-columns:250px 1fr; gap:48px; align-items:start; }
+  .toc{ position:sticky; top:88px; border:1px solid var(--border-soft); border-radius:var(--radius); background:var(--surface); padding:18px; }
   .toc ol{ list-style:none; display:flex; flex-direction:column; gap:2px; }
-  .toc a{
-    display:flex; gap:10px; align-items:baseline;
-    color:var(--text-muted); font-size:13.5px; padding:7px 8px; border-radius:8px;
-    text-decoration:none; transition:background .15s ease, color .15s ease;
-  }
-  .toc a:hover{ background:var(--surface-alt); color:var(--text); }
-  .toc a .num{ font-family:'JetBrains Mono', monospace; color:var(--accent); font-size:11px; flex-shrink:0; }
-
-  /* ---------- Content ---------- */
-  .section{
-    border-top:1px solid var(--border-soft);
-    padding:34px 0;
-    scroll-margin-top:90px;
-  }
-  .section:first-child{ border-top:none; padding-top:0; }
-  .section-head{ display:flex; gap:14px; align-items:baseline; margin-bottom:14px; }
-  .section-head .idx{ font-family:'JetBrains Mono', monospace; color:var(--accent); font-size:14px; flex-shrink:0; }
-  .section h2{ font-size:20px; }
-  .section p{ color:var(--text-muted); font-size:15px; margin-bottom:12px; }
-  .section p:last-child{ margin-bottom:0; }
-  .section ul{ margin:12px 0; padding-inline-start:22px; display:flex; flex-direction:column; gap:8px; }
-  .section li{ color:var(--text-muted); font-size:15px; }
-  .section strong{ color:var(--text); font-weight:600; }
-
-  /* ---------- Readout card (signature element) ---------- */
+  .toc a{ display:flex; gap:10px; color:var(--text-muted); font-size:13.5px; padding:7px 8px; border-radius:8px; text-decoration:none; }
+  .section{ border-top:1px solid var(--border-soft); padding:34px 0; scroll-margin-top:90px; }
+  .section:first-child{ border-top:none; }
   .readout{
-    margin-top:18px;
-    border:1px solid var(--border); border-radius:var(--radius);
-    background:linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
-    overflow:hidden;
+    margin-top:18px; border:1px solid var(--border); border-radius:var(--radius);
+    background:linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%); overflow:hidden;
   }
-  .readout-head{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:12px 16px; border-bottom:1px solid var(--border-soft);
-    background:rgba(212,167,58,0.05);
-  }
-  .readout-head .tag{
-    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--accent);
-    display:flex; align-items:center; gap:8px;
-  }
-  .status-dot{ width:7px; height:7px; border-radius:50%; background:#4CAF87; box-shadow:0 0 8px #4CAF87; }
-  .readout-head .badge{
-    font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--text-faint);
-    border:1px solid var(--border); padding:3px 8px; border-radius:6px;
-  }
-  .readout-body{ padding:16px; display:grid; grid-template-columns:1fr; gap:14px; }
+  .readout-head{ display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border-soft); background:rgba(212,167,58,0.05); }
+  .readout-body{ padding:16px; display:grid; gap:14px; }
   .readout-row{ display:flex; gap:14px; }
-  .readout-row .k{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-faint); min-width:130px; padding-top:2px; }
+  .readout-row .k{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-faint); min-width:130px; }
   .readout-row .v{ font-size:14px; color:var(--text-muted); flex:1; }
-  .readout-row .v strong{ color:var(--text); }
-
-  .callout{
-    display:flex; gap:12px; align-items:flex-start;
-    background:rgba(76,175,135,0.07); border:1px solid rgba(76,175,135,0.3);
-    border-radius:10px; padding:14px 16px; margin-top:16px;
-  }
-  .callout .icon{ color:#4CAF87; font-size:16px; flex-shrink:0; }
-  .callout p{ margin:0; color:var(--text); font-size:14px; }
-
-  footer{
-    max-width:1180px; margin:0 auto; padding:30px 28px 60px;
-    border-top:1px solid var(--border-soft);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
-    color:var(--text-faint); font-size:12.5px; font-family:'JetBrains Mono', monospace;
-  }
-
-  @media (max-width:860px){
-    .layout{ grid-template-columns:1fr; }
-    .toc{ position:static; }
-    .doc-title{ font-size:30px; }
-  }
+  footer{ max-width:1180px; margin:0 auto; padding:30px 28px 60px; border-top:1px solid var(--border-soft); display:flex; justify-content:space-between; color:var(--text-faint); font-size:12.5px; }
+  @media (max-width:860px){ .layout{ grid-template-columns:1fr; } .toc{ position:static; } }
 </style>
 </head>
 <body>
@@ -203,171 +86,76 @@
   <div class="brand">
     <div class="brand-badge">C</div>
     <div>
-      <div class="brand-name"><span class="ar">الكابتن</span><span class="en">Captain Tools</span></div>
-      <div class="brand-sub mono">CAPTAIN TOOLS · ANDROID</div>
+      <div class="brand-name"><span class="ar">أدوات الكابتن</span><span class="en">Captain Tools</span></div>
     </div>
   </div>
-  <div class="lang-toggle" role="group" aria-label="Language">
-    <button type="button" class="active" data-set-lang="ar">AR · عربي</button>
+  <div class="lang-toggle">
+    <button type="button" class="active" data-set-lang="ar">AR</button>
     <button type="button" data-set-lang="en">EN</button>
   </div>
 </div>
 
 <header class="doc-header">
-  <div class="eyebrow"><span class="dot"></span><span class="ar">وثيقة قانونية</span><span class="en">Legal document</span></div>
-  <h1 class="doc-title">
-    <span class="ar">سياسة الخصوصية</span>
-    <span class="en">Privacy Policy</span>
-  </h1>
-  <p class="doc-desc">
-    <span class="ar">توضح هذه الصفحة كيفية تعامل تطبيق "الكابتن" (Captain Tools) مع بياناتك أثناء استخدام أدوات إدارة الملفات وتنظيف النظام وإدارة التطبيقات.</span>
-    <span class="en">This page explains how the Captain Tools ("الكابتن") Android app handles your data while you use its file management, system cleaning, and app management tools.</span>
-  </p>
-  <div class="meta-row">
-    <span><strong class="ar">تاريخ السريان:</strong><strong class="en">Effective date:</strong> 1 July 2026</span>
-    <span><strong class="ar">آخر تحديث:</strong><strong class="en">Last updated:</strong> 1 July 2026</span>
-    <span><strong class="ar">الإصدار:</strong><strong class="en">Version:</strong> 1.0</span>
-  </div>
+  <div class="eyebrow"><span class="dot"></span><span class="ar">سياسة الخصوصية الرسمية</span><span class="en">Official Privacy Policy</span></div>
+  <h1 class="doc-title"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy Policy</span></h1>
+  <p><span class="ar">توضح هذه السياسة كيف يحمي تطبيق "أدوات الكابتن" خصوصيتك أثناء استخدام ميزات إدارة الملفات والنظام.</span><span class="en">This policy explains how Captain Tools protects your privacy while using file and system management features.</span></p>
 </header>
 
 <div class="layout">
-  <nav class="toc" aria-label="Table of contents">
-    <div class="toc-title mono ar">قائمة المحتويات</div>
-    <div class="toc-title mono en">CONTENTS</div>
+  <nav class="toc">
     <ol>
-      <li><a href="#s1"><span class="num">01</span><span class="ar">مقدمة</span><span class="en">Introduction</span></a></li>
-      <li><a href="#s2"><span class="num">02</span><span class="ar">البيانات التي نجمعها</span><span class="en">Data we collect</span></a></li>
-      <li><a href="#s3"><span class="num">03</span><span class="ar">صلاحية الوصول للملفات</span><span class="en">Storage permission</span></a></li>
-      <li><a href="#s4"><span class="num">04</span><span class="ar">كيف نستخدم البيانات</span><span class="en">How we use data</span></a></li>
-      <li><a href="#s5"><span class="num">05</span><span class="ar">مشاركة البيانات</span><span class="en">Data sharing</span></a></li>
-      <li><a href="#s6"><span class="num">06</span><span class="ar">أمان البيانات</span><span class="en">Data security</span></a></li>
-      <li><a href="#s7"><span class="num">07</span><span class="ar">الاحتفاظ بالبيانات</span><span class="en">Data retention</span></a></li>
-      <li><a href="#s8"><span class="num">08</span><span class="ar">خصوصية الأطفال</span><span class="en">Children's privacy</span></a></li>
-      <li><a href="#s9"><span class="num">09</span><span class="ar">حقوق المستخدم</span><span class="en">Your rights</span></a></li>
-      <li><a href="#s10"><span class="num">10</span><span class="ar">تغييرات على السياسة</span><span class="en">Policy changes</span></a></li>
-      <li><a href="#s11"><span class="num">11</span><span class="ar">تواصل معنا</span><span class="en">Contact us</span></a></li>
+      <li><a href="#s1"><span class="ar">مقدمة</span><span class="en">Introduction</span></a></li>
+      <li><a href="#s2"><span class="ar">البيانات والتحليلات</span><span class="en">Data & Analytics</span></a></li>
+      <li><a href="#s3"><span class="ar">أذونات التخزين</span><span class="en">Storage Permissions</span></a></li>
+      <li><a href="#s4"><span class="ar">المعالجة المحلية</span><span class="en">Local Processing</span></a></li>
+      <li><a href="#s5"><span class="ar">خيارات التحكم</span><span class="en">User Control</span></a></li>
     </ol>
   </nav>
 
   <main>
-
     <section class="section" id="s1">
-      <div class="section-head"><span class="idx mono">01</span><h2><span class="ar">مقدمة</span><span class="en">Introduction</span></h2></div>
-      <p class="ar">"الكابتن" (Captain Tools) هو تطبيق أندرويد لإدارة الملفات وتنظيف النظام وإدارة التطبيقات المثبّتة على جهازك. تصف هذه السياسة البيانات التي نجمعها، وكيف نستخدمها، ولماذا نطلب صلاحيات معيّنة، وما هي خياراتك بشأن بياناتك.</p>
-      <p class="en">Captain Tools ("الكابتن") is an Android app for file management, system cleaning, and management of apps installed on your device. This policy describes what data we collect, how we use it, why we request certain permissions, and your choices regarding your data.</p>
-      <p class="ar">باستخدامك للتطبيق، فإنك توافق على الممارسات الموضحة في هذه السياسة.</p>
-      <p class="en">By using the app, you agree to the practices described in this policy.</p>
+      <h2><span class="ar">01. مقدمة</span><span class="en">01. Introduction</span></h2>
+      <p class="ar">تطبيق "أدوات الكابتن" هو أداة إنتاجية متقدمة. نحن نلتزم بمبدأ "الخصوصية أولاً"، حيث تتم معظم العمليات محلياً على جهازك.</p>
+      <p class="en">Captain Tools is an advanced productivity tool. We adhere to a "Privacy-First" principle, where most operations occur locally on your device.</p>
     </section>
 
     <section class="section" id="s2">
-      <div class="section-head"><span class="idx mono">02</span><h2><span class="ar">البيانات التي نجمعها</span><span class="en">Data we collect</span></h2></div>
-      <p class="ar">نستخدم خدمات <strong>Firebase</strong> من Google لجمع نوعين من البيانات بشكل تلقائي:</p>
-      <p class="en">We use Google's <strong>Firebase</strong> services to automatically collect two categories of data:</p>
-      <ul>
-        <li><span class="ar"><strong>Firebase Crashlytics:</strong> تقارير الأعطال الفنية (crash reports) لمساعدتنا على تشخيص الأخطاء وإصلاحها، وتشمل معلومات تقنية عن الجهاز ونظام التشغيل وحالة التطبيق وقت العطل.</span><span class="en"><strong>Firebase Crashlytics:</strong> technical crash reports that help us diagnose and fix bugs, including device model, OS version, and app state at the time of the crash.</span></li>
-        <li><span class="ar"><strong>Firebase Analytics:</strong> إحصاءات استخدام عامة مجهولة الهوية نسبياً، مثل الميزات الأكثر استخداماً وتكرار فتح التطبيق، بهدف تحسين تجربة الاستخدام.</span><span class="en"><strong>Firebase Analytics:</strong> aggregated, largely anonymized usage statistics such as which features are used most and how often the app is opened, used to improve the experience.</span></li>
-      </ul>
-      <p class="ar">لا يقوم التطبيق بجمع محتوى ملفاتك الشخصية أو قراءتها أو رفعها إلى خوادمنا.</p>
-      <p class="en">The app does not collect, read, or upload the contents of your personal files to our servers.</p>
+      <h2><span class="ar">02. البيانات التقنية والتحليلات</span><span class="en">02. Technical Data & Analytics</span></h2>
+      <p class="ar">نستخدم خدمات Google Firebase (Crashlytics & Analytics) لجمع بيانات تقنية مجهولة الهوية مثل نوع الجهاز وتقارير الأعطال لتحسين استقرار التطبيق.</p>
+      <p class="en">We use Google Firebase (Crashlytics & Analytics) to collect anonymous technical data, such as device model and crash reports, to improve app stability.</p>
     </section>
 
     <section class="section" id="s3">
-      <div class="section-head"><span class="idx mono">03</span><h2><span class="ar">صلاحية الوصول للملفات</span><span class="en">Storage access permission</span></h2></div>
-      <p class="ar">لكي تعمل أدوات التنظيف وإدارة الملفات بكفاءة، يطلب التطبيق صلاحية <span class="mono">MANAGE_EXTERNAL_STORAGE</span> على أجهزة أندرويد الحديثة.</p>
-      <p class="en">For the cleaning and file-management tools to function, the app requests the <span class="mono">MANAGE_EXTERNAL_STORAGE</span> permission on modern Android devices.</p>
-
+      <h2><span class="ar">03. أذونات الوصول للملفات</span><span class="en">03. Storage Permissions</span></h2>
+      <p class="ar">يطلب التطبيق إذن <span class="mono">MANAGE_EXTERNAL_STORAGE</span> لتمكين ميزات إدارة الأرشيف، وتنظيف الملفات الضبابية والمكررة، وعرض معلومات التطبيقات.</p>
+      <p class="en">The app requests <span class="mono">MANAGE_EXTERNAL_STORAGE</span> to enable archive management, cleaning blurry/duplicate files, and viewing app info.</p>
       <div class="readout">
-        <div class="readout-head">
-          <div class="tag"><span class="status-dot"></span><span class="mono">MANAGE_EXTERNAL_STORAGE</span></div>
-          <div class="badge mono ar">صلاحية حساسة</div>
-          <div class="badge mono en">SENSITIVE PERMISSION</div>
-        </div>
         <div class="readout-body">
           <div class="readout-row">
-            <div class="k mono ar">الغرض</div>
-            <div class="k mono en">Purpose</div>
-            <div class="v"><span class="ar">فحص الملفات المكررة/المؤقتة وحذفها، تنظيم الملفات، وإدارة حجم التخزين — <strong>فقط</strong> عند طلبك تنفيذ هذه العمليات.</span><span class="en">Scanning and removing duplicate/temporary files, organizing files, and managing storage size — <strong>only</strong> when you request these actions.</span></div>
-          </div>
-          <div class="readout-row">
-            <div class="k mono ar">النطاق</div>
-            <div class="k mono en">Scope</div>
-            <div class="v"><span class="ar">محلي على جهازك بالكامل. لا تُرسل قوائم الملفات أو محتوياتها إلى خوادمنا أو أي طرف ثالث.</span><span class="en">Fully local to your device. File lists or contents are never transmitted to our servers or any third party.</span></div>
-          </div>
-          <div class="readout-row">
-            <div class="k mono ar">التحكم</div>
-            <div class="k mono en">Control</div>
-            <div class="v"><span class="ar">يمكنك إلغاء منح هذه الصلاحية في أي وقت من إعدادات النظام، مع العلم أن بعض أدوات التنظيف قد تتوقف عن العمل.</span><span class="en">You can revoke this permission at any time from system settings, though some cleaning tools will stop working.</span></div>
+            <div class="v"><span class="ar"><strong>ملاحظة:</strong> كافة عمليات مسح وتحليل الملفات تتم <strong>محلياً</strong> ولا يتم رفع قوائم ملفاتك لأي خادم.</span><span class="en"><strong>Note:</strong> All file scanning and analysis occur <strong>locally</strong>; your file lists are never uploaded to any server.</span></div>
           </div>
         </div>
       </div>
     </section>
 
     <section class="section" id="s4">
-      <div class="section-head"><span class="idx mono">04</span><h2><span class="ar">كيف نستخدم البيانات</span><span class="en">How we use your data</span></h2></div>
-      <ul>
-        <li><span class="ar">تشخيص الأعطال وتحسين استقرار التطبيق.</span><span class="en">Diagnosing crashes and improving app stability.</span></li>
-        <li><span class="ar">فهم كيفية استخدام الميزات لتوجيه التطوير المستقبلي.</span><span class="en">Understanding feature usage to guide future development.</span></li>
-        <li><span class="ar">تنفيذ عمليات التنظيف وإدارة الملفات والتطبيقات التي تطلبها بنفسك داخل جهازك.</span><span class="en">Carrying out the cleaning and file/app management actions you request, on your device.</span></li>
-      </ul>
-      <p class="ar">لا نستخدم بياناتك لأغراض الإعلانات المُوجَّهة.</p>
-      <p class="en">We do not use your data for targeted advertising.</p>
+      <h2><span class="ar">04. المعالجة المحلية والذكاء الاصطناعي</span><span class="en">04. Local Processing & AI</span></h2>
+      <p class="ar">ميزات مثل "منظف الاستوديو الذكي" تستخدم خوارزميات ذكاء اصطناعي تعمل بالكامل داخل جهازك لتحليل الصور والوسائط، مما يضمن عدم خروج بياناتك الخاصة من الهاتف.</p>
+      <p class="en">Features like "Smart Studio Cleaner" use AI algorithms that run entirely on-device to analyze photos and media, ensuring your private data never leaves your phone.</p>
     </section>
 
     <section class="section" id="s5">
-      <div class="section-head"><span class="idx mono">05</span><h2><span class="ar">مشاركة البيانات مع أطراف ثالثة</span><span class="en">Third-party data sharing</span></h2></div>
-      <div class="callout">
-        <span class="icon">✓</span>
-        <p class="ar"><strong>نؤكد أننا لا نبيع بيانات المستخدمين لأي طرف ثالث</strong>، ولا نتاجر بها بأي شكل من الأشكال.</p>
-        <p class="en"><strong>We confirm that we do not sell user data to any third party</strong>, in any form.</p>
-      </div>
-      <p class="ar" style="margin-top:16px;">تُعالَج تقارير الأعطال والتحليلات عبر <strong>Firebase</strong> التابعة لشركة Google، والتي تعمل كمعالج بيانات نيابة عنّا وفق سياسة الخصوصية الخاصة بها. قد نُفصح عن بيانات محدودة إذا طُلب ذلك بموجب القانون.</p>
-      <p class="en" style="margin-top:16px;">Crash reports and analytics are processed via Google's <strong>Firebase</strong>, which acts as a data processor on our behalf under its own privacy terms. We may disclose limited data if required by law.</p>
+      <h2><span class="ar">05. خيارات التحكم (إلغاء الاشتراك)</span><span class="en">05. User Control (Opt-out)</span></h2>
+      <p class="ar">احتراماً لخصوصيتك، يوفر التطبيق خياراً في "الإعدادات" يسمى **"إرسال تقارير الأخطاء تلقائياً"**. يمكنك إيقاف هذا الخيار في أي وقت لمنع إرسال أي بيانات تقنية مجهولة إلى Firebase.</p>
+      <p class="en">In respect of your privacy, the app provides a setting called **"Automatic Error Reporting"**. You can disable this at any time to stop sending anonymous technical data to Firebase.</p>
     </section>
-
-    <section class="section" id="s6">
-      <div class="section-head"><span class="idx mono">06</span><h2><span class="ar">أمان البيانات</span><span class="en">Data security</span></h2></div>
-      <p class="ar">نعتمد على البنية التحتية الآمنة لخدمات Firebase/Google Cloud لنقل وتخزين البيانات المُجمَّعة. مع ذلك، لا توجد طريقة نقل عبر الإنترنت آمنة بنسبة 100%، ولا يمكننا ضمان الأمان المطلق.</p>
-      <p class="en">We rely on the secure infrastructure of Firebase/Google Cloud for transmitting and storing collected data. However, no method of internet transmission is 100% secure, and we cannot guarantee absolute security.</p>
-    </section>
-
-    <section class="section" id="s7">
-      <div class="section-head"><span class="idx mono">07</span><h2><span class="ar">الاحتفاظ بالبيانات</span><span class="en">Data retention</span></h2></div>
-      <p class="ar">تُحتفَظ تقارير الأعطال وبيانات التحليلات للمدة اللازمة لتشخيص المشكلات وتحليل الاتجاهات، وفق سياسات الاحتفاظ الافتراضية لخدمات Firebase، ما لم يقتضِ القانون خلاف ذلك.</p>
-      <p class="en">Crash reports and analytics data are retained for as long as needed to diagnose issues and analyze trends, following Firebase's default retention policies, unless the law requires otherwise.</p>
-    </section>
-
-    <section class="section" id="s8">
-      <div class="section-head"><span class="idx mono">08</span><h2><span class="ar">خصوصية الأطفال</span><span class="en">Children's privacy</span></h2></div>
-      <p class="ar">التطبيق غير موجّه للأطفال دون سن 13 عاماً، ولا نجمع عن قصد بيانات شخصية من الأطفال. إذا اعتقدت أن طفلاً قدّم بيانات إلينا، يرجى التواصل معنا لإزالتها.</p>
-      <p class="en">The app is not directed at children under 13, and we do not knowingly collect personal data from children. If you believe a child has provided data to us, please contact us so we can remove it.</p>
-    </section>
-
-    <section class="section" id="s9">
-      <div class="section-head"><span class="idx mono">09</span><h2><span class="ar">حقوقك</span><span class="en">Your rights</span></h2></div>
-      <p class="ar">حسب موقعك القانوني، قد يحق لك طلب الوصول إلى بياناتك أو تصحيحها أو حذفها. يمكنك أيضاً تعطيل جمع بيانات Analytics من إعدادات التطبيق إن وُجدت، أو إلغاء تثبيت التطبيق لإيقاف جميع عمليات الجمع.</p>
-      <p class="en">Depending on your jurisdiction, you may have the right to request access to, correction of, or deletion of your data. You can also disable Analytics collection from the app settings if available, or uninstall the app to stop all data collection.</p>
-    </section>
-
-    <section class="section" id="s10">
-      <div class="section-head"><span class="idx mono">10</span><h2><span class="ar">تغييرات على هذه السياسة</span><span class="en">Changes to this policy</span></h2></div>
-      <p class="ar">قد نُحدّث هذه السياسة من وقت لآخر. سيتم نشر أي تغييرات جوهرية على هذه الصفحة مع تحديث تاريخ "آخر تحديث" أعلاه. استمرارك في استخدام التطبيق بعد نشر التغييرات يُعد موافقة عليها.</p>
-      <p class="en">We may update this policy from time to time. Material changes will be posted on this page along with an updated "last updated" date above. Continuing to use the app after changes are posted constitutes acceptance.</p>
-    </section>
-
-    <section class="section" id="s11">
-      <div class="section-head"><span class="idx mono">11</span><h2><span class="ar">تواصل معنا</span><span class="en">Contact us</span></h2></div>
-      <p class="ar">لأي استفسار بخصوص هذه السياسة أو بياناتك، يمكنك مراسلتنا عبر:</p>
-      <p class="en">For any questions about this policy or your data, contact us at:</p>
-      <p class="mono" style="color:var(--accent);">captaintoolssupport@gmail.com</p>
-    </section>
-
   </main>
 </div>
 
 <footer>
-  <span class="ar">© 2026 الكابتن Captain Tools. جميع الحقوق محفوظة.</span>
+  <span class="ar">© 2026 أدوات الكابتن. جميع الحقوق محفوظة.</span>
   <span class="en">© 2026 Captain Tools. All rights reserved.</span>
-  <a href="https://captain-tools.github.io/terms-of-service/"><span class="ar">شروط الخدمة →</span><span class="en">Terms of Service →</span></a>
+  <span>captaintoolssupport@gmail.com</span>
 </footer>
 
 <script>
@@ -381,6 +169,5 @@
   }
   buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
 </script>
-
 </body>
 </html>
