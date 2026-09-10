@@ -1,173 +1,153 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-lang="ar">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سياسة الخصوصية · أدوات الكابتن Captain Tools</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@300;400;500;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0e161f;
-    --bg-grid: rgba(212,167,58,0.035);
-    --surface:#141f2b;
-    --surface-alt:#182432;
-    --accent:#d4a73a;
-    --accent-soft:rgba(212,167,58,0.12);
-    --accent-dim:rgba(212,167,58,0.35);
-    --text:#e7ecf2;
-    --text-muted:#8fa0b0;
-    --text-faint:#5c6b7a;
-    --border:#243343;
-    --border-soft:#1b2734;
-    --warn:#e2984a;
-    --radius:14px;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background: linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0/100% 42px, var(--bg);
-    color:var(--text); font-family:'Tajawal', sans-serif; line-height:1.9; -webkit-font-smoothing:antialiased; min-height:100vh;
-  }
-  html[data-lang="en"] body{ font-family:'Inter', sans-serif; line-height:1.75; }
-  [data-lang="ar"] .en{ display:none !important; }
-  [data-lang="en"] .ar{ display:none !important; }
-  h1,h2,h3, .display{ font-family:'Almarai', sans-serif; font-weight:800; }
-  html[data-lang="en"] h1, html[data-lang="en"] h2, html[data-lang="en"] h3, html[data-lang="en"] .display{ font-family:'Space Grotesk', sans-serif; font-weight:700; }
-  .mono{ font-family:'JetBrains Mono', monospace; letter-spacing:0.02em; }
-  a{ color:var(--accent); text-decoration:none; }
-  a:hover{ text-decoration:underline; }
-  .topbar{
-    position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
-    padding:16px 28px; background:rgba(14,22,31,0.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--border-soft);
-  }
-  .brand{ display:flex; align-items:center; gap:12px; }
-  .brand-badge{
-    width:38px; height:38px; border-radius:10px; background:linear-gradient(155deg, var(--accent) 0%, #a37e22 100%);
-    display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif; font-weight:700; color:#161008; font-size:16px;
-  }
-  .brand-name{ font-family:'Almarai', sans-serif; font-weight:800; font-size:16px; }
-  .lang-toggle{ display:flex; align-items:center; gap:2px; background:var(--surface-alt); border:1px solid var(--border); border-radius:999px; padding:3px; }
-  .lang-toggle button{
-    border:none; background:transparent; color:var(--text-muted); font-family:'JetBrains Mono', monospace; font-size:12px;
-    padding:7px 14px; border-radius:999px; cursor:pointer;
-  }
-  .lang-toggle button.active{ background:var(--accent); color:#1a1305; font-weight:600; }
-  .doc-header{ max-width:1180px; margin:0 auto; padding:56px 28px 40px; display:flex; flex-direction:column; gap:14px; }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--accent);
-    background:var(--accent-soft); border:1px solid var(--accent-dim); padding:5px 12px; border-radius:999px; width:fit-content;
-  }
-  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); }
-  .doc-title{ font-size:38px; }
-  .layout{ max-width:1180px; margin:0 auto; padding:0 28px 100px; display:grid; grid-template-columns:250px 1fr; gap:48px; align-items:start; }
-  .toc{ position:sticky; top:88px; border:1px solid var(--border-soft); border-radius:var(--radius); background:var(--surface); padding:18px; }
-  .toc ol{ list-style:none; display:flex; flex-direction:column; gap:2px; }
-  .toc a{ display:flex; gap:10px; color:var(--text-muted); font-size:13.5px; padding:7px 8px; border-radius:8px; text-decoration:none; }
-  .section{ border-top:1px solid var(--border-soft); padding:34px 0; scroll-margin-top:90px; }
-  .section:first-child{ border-top:none; }
-  .readout{
-    margin-top:18px; border:1px solid var(--border); border-radius:var(--radius);
-    background:linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%); overflow:hidden;
-  }
-  .readout-head{ display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border-soft); background:rgba(212,167,58,0.05); }
-  .readout-body{ padding:16px; display:grid; gap:14px; }
-  .readout-row{ display:flex; gap:14px; }
-  .readout-row .k{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-faint); min-width:130px; }
-  .readout-row .v{ font-size:14px; color:var(--text-muted); flex:1; }
-  footer{ max-width:1180px; margin:0 auto; padding:30px 28px 60px; border-top:1px solid var(--border-soft); display:flex; justify-content:space-between; color:var(--text-faint); font-size:12.5px; }
-  @media (max-width:860px){ .layout{ grid-template-columns:1fr; } .toc{ position:static; } }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Captain Tools</title>
+    <style>
+        :root {
+            --bg-color: #0A0A0C;
+            --card-bg: #1A1A1B;
+            --accent-color: #10B981;
+            --text-primary: #E8E8E8;
+            --text-secondary: #A0A0A0;
+            --border-color: #2D2D2D;
+            --warning-color: #EF4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .highlight {
+            color: var(--text-primary);
+            font-weight: bold;
+        }
+
+        .no-refund-box {
+            border: 2px solid var(--warning-color);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 30px 0;
+            background-color: rgba(239, 68, 68, 0.05);
+        }
+
+        .no-refund-box h3 {
+            color: var(--warning-color);
+            margin-top: 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding-bottom: 20px;
+        }
+
+        .nav-links {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="brand">
-    <div class="brand-badge">C</div>
-    <div>
-      <div class="brand-name"><span class="ar">أدوات الكابتن</span><span class="en">Captain Tools</span></div>
-    </div>
-  </div>
-  <div class="lang-toggle">
-    <button type="button" class="active" data-set-lang="ar">AR</button>
-    <button type="button" data-set-lang="en">EN</button>
-  </div>
-</div>
-
-<header class="doc-header">
-  <div class="eyebrow"><span class="dot"></span><span class="ar">سياسة الخصوصية الرسمية</span><span class="en">Official Privacy Policy</span></div>
-  <h1 class="doc-title"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy Policy</span></h1>
-  <p><span class="ar">توضح هذه السياسة كيف يحمي تطبيق "أدوات الكابتن" خصوصيتك أثناء استخدام ميزات إدارة الملفات والنظام.</span><span class="en">This policy explains how Captain Tools protects your privacy while using file and system management features.</span></p>
-</header>
-
-<div class="layout">
-  <nav class="toc">
-    <ol>
-      <li><a href="#s1"><span class="ar">مقدمة</span><span class="en">Introduction</span></a></li>
-      <li><a href="#s2"><span class="ar">البيانات والتحليلات</span><span class="en">Data & Analytics</span></a></li>
-      <li><a href="#s3"><span class="ar">أذونات التخزين</span><span class="en">Storage Permissions</span></a></li>
-      <li><a href="#s4"><span class="ar">المعالجة المحلية</span><span class="en">Local Processing</span></a></li>
-      <li><a href="#s5"><span class="ar">خيارات التحكم</span><span class="en">User Control</span></a></li>
-    </ol>
-  </nav>
-
-  <main>
-    <section class="section" id="s1">
-      <h2><span class="ar">01. مقدمة</span><span class="en">01. Introduction</span></h2>
-      <p class="ar">تطبيق "أدوات الكابتن" هو أداة إنتاجية متقدمة. نحن نلتزم بمبدأ "الخصوصية أولاً"، حيث تتم معظم العمليات محلياً على جهازك.</p>
-      <p class="en">Captain Tools is an advanced productivity tool. We adhere to a "Privacy-First" principle, where most operations occur locally on your device.</p>
-    </section>
-
-    <section class="section" id="s2">
-      <h2><span class="ar">02. البيانات التقنية والتحليلات</span><span class="en">02. Technical Data & Analytics</span></h2>
-      <p class="ar">نستخدم خدمات Google Firebase (Crashlytics & Analytics) لجمع بيانات تقنية مجهولة الهوية مثل نوع الجهاز وتقارير الأعطال لتحسين استقرار التطبيق.</p>
-      <p class="en">We use Google Firebase (Crashlytics & Analytics) to collect anonymous technical data, such as device model and crash reports, to improve app stability.</p>
-    </section>
-
-    <section class="section" id="s3">
-      <h2><span class="ar">03. أذونات الوصول للملفات</span><span class="en">03. Storage Permissions</span></h2>
-      <p class="ar">يطلب التطبيق إذن <span class="mono">MANAGE_EXTERNAL_STORAGE</span> لتمكين ميزات إدارة الأرشيف، وتنظيف الملفات الضبابية والمكررة، وعرض معلومات التطبيقات.</p>
-      <p class="en">The app requests <span class="mono">MANAGE_EXTERNAL_STORAGE</span> to enable archive management, cleaning blurry/duplicate files, and viewing app info.</p>
-      <div class="readout">
-        <div class="readout-body">
-          <div class="readout-row">
-            <div class="v"><span class="ar"><strong>ملاحظة:</strong> كافة عمليات مسح وتحليل الملفات تتم <strong>محلياً</strong> ولا يتم رفع قوائم ملفاتك لأي خادم.</span><span class="en"><strong>Note:</strong> All file scanning and analysis occur <strong>locally</strong>; your file lists are never uploaded to any server.</span></div>
-          </div>
+    <div class="container">
+        <div class="nav-links">
+            <a href="index.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="s4">
-      <h2><span class="ar">04. المعالجة المحلية والذكاء الاصطناعي</span><span class="en">04. Local Processing & AI</span></h2>
-      <p class="ar">ميزات مثل "منظف الاستوديو الذكي" تستخدم خوارزميات ذكاء اصطناعي تعمل بالكامل داخل جهازك لتحليل الصور والوسائط، مما يضمن عدم خروج بياناتك الخاصة من الهاتف.</p>
-      <p class="en">Features like "Smart Studio Cleaner" use AI algorithms that run entirely on-device to analyze photos and media, ensuring your private data never leaves your phone.</p>
-    </section>
+        <h1>Terms of Service</h1>
+        <p style="text-align: center;">Last Updated: September 11, 2026</p>
 
-    <section class="section" id="s5">
-      <h2><span class="ar">05. خيارات التحكم (إلغاء الاشتراك)</span><span class="en">05. User Control (Opt-out)</span></h2>
-      <p class="ar">احتراماً لخصوصيتك، يوفر التطبيق خياراً في "الإعدادات" يسمى **"إرسال تقارير الأخطاء تلقائياً"**. يمكنك إيقاف هذا الخيار في أي وقت لمنع إرسال أي بيانات تقنية مجهولة إلى Firebase.</p>
-      <p class="en">In respect of your privacy, the app provides a setting called **"Automatic Error Reporting"**. You can disable this at any time to stop sending anonymous technical data to Firebase.</p>
-    </section>
-  </main>
-</div>
+        <p>By accessing and using <span class="highlight">Captain Tools</span>, you agree to comply with and be bound by the following terms and conditions. Please read them carefully before using the elite features of the app.</p>
 
-<footer>
-  <span class="ar">© 2026 أدوات الكابتن. جميع الحقوق محفوظة.</span>
-  <span class="en">© 2026 Captain Tools. All rights reserved.</span>
-  <span>captaintoolssupport@gmail.com</span>
-</footer>
+        <h2>1. User Responsibility</h2>
+        <p>Captain Tools provides powerful capabilities for modifying APK, DEX, and ARSC files. You acknowledge that:</p>
+        <ul>
+            <li>You are responsible for any modifications made using the tools.</li>
+            <li>We do not encourage or facilitate the modification of copyrighted material without authorization.</li>
+            <li>Misuse of the app for malicious purposes is strictly prohibited.</li>
+        </ul>
 
-<script>
-  const html = document.documentElement;
-  const buttons = document.querySelectorAll('[data-set-lang]');
-  function setLang(lang){
-    html.setAttribute('data-lang', lang);
-    html.setAttribute('lang', lang);
-    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === lang));
-  }
-  buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
-</script>
+        <h2>2. Subscription & Refund Policy</h2>
+        <div class="no-refund-box">
+            <h3>CRITICAL: No Refund Policy</h3>
+            <p>Captain Tools offers a <span class="highlight">PRO Membership</span> that provides immediate access to premium features and specialized engines. Due to the digital nature of these services:</p>
+            <p><span class="highlight">ALL PAYMENTS ARE FINAL.</span> Once a subscription is activated, there is <span class="highlight">NO way to request a refund</span>, return the funds, or cancel for a partial refund. By subscribing, you explicitly waive your right to a refund for any reason.</p>
+        </div>
+
+        <h2>3. Disclaimer of Liability</h2>
+        <p>Captain Tools is provided "as is" without any warranties. We are not responsible for any damage to your device, loss of data, or "soft-bricking" caused by improper use of advanced features like DEX editing or system-level modifications.</p>
+
+        <h2>4. "Iron Shield" Enforcement</h2>
+        <p>The app includes an integrity monitoring system called <span class="highlight">Iron Shield</span>. Attempting to bypass the subscription system, crack the app, or reverse-engineer its core engines may result in a permanent ban and the activation of protection protocols (Data Poisoning) within the modified instance.</p>
+
+        <h2>5. Modifications to Terms</h2>
+        <p>We reserve the right to update these terms at any time via <span class="highlight">Firebase Remote Config</span>. Continued use of the app constitutes acceptance of the updated terms.</p>
+
+        <h2>6. Contact</h2>
+        <p>For official support and inquiries:</p>
+        <p class="highlight">captaintoolssupport@gmail.com</p>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Captain Tools Team. All Rights Reserved.
+    </div>
+
 </body>
 </html>
